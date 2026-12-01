@@ -1,54 +1,164 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Document</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Keda-Bar | Vinos, cócteles y buena compañía</title>
+    <meta name="description" content="Keda-Bar: bar de vinos y cócteles. Conoce nuestros servicios, productos, carta y cómo contactarnos.">
+    <meta name="theme-color" content="#1a120b">
+
+    <!-- Vista previa al compartir. La URL funcionará cuando el sitio esté publicado en GitHub Pages. -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Keda-Bar">
+    <meta property="og:description" content="Vinos, cócteles y buena compañía.">
+    <meta property="og:image" content="https://jordyhumberto.github.io/keda-bar/img/slider2.jpg">
+
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/main.js" defer></script>
 </head>
 <body>
-    <header>
-        <div class="caja-logo">
-            <img class="logo" src="img/logo-transparente.png" alt="">
-            <p>Keda-Bar</p>
-        </div>
-        <div class="caja-lista">
-            <nav>
-                <ul class="caja-li">
-                    <li><a style="background:rgb(83, 64, 10);padding: 5px;" href="">Home</a></li>
-                    <li><a href="">Nosotros</a></li>
-                    <li><a href="">Servicios</a></li>
-                    <li><a href="">Productos</a></li>
-                    <li><a href="">Catalogo</a></li>
-                    <li><a href="">Contacto</a></li>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+    <header class="cabecera">
+        <div class="contenedor cabecera__fila">
+            <a class="marca" href="#inicio">
+                <img src="img/logo.webp" width="360" height="201" alt="">
+                <span>Keda-Bar</span>
+            </a>
+            <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">
+                <span class="menu-boton__icono" aria-hidden="true"></span>
+                <span class="solo-lectores">Menú</span>
+            </button>
+            <nav id="menu" class="menu" aria-label="Principal">
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#productos">Productos</a></li>
+                    <li><a href="#catalogo">Catálogo</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
                 </ul>
             </nav>
         </div>
     </header>
-    <hr>
-    <section>
-        <div class="caja-slider">
-            <ul>
-                <li><img src="img/slider2.jpg" alt=""></li>
-                <li><img src="img/slider3.jpg" alt=""></li>
-                <li><img src="img/slider4.jpg" alt=""></li>
-            </ul>
+
+    <main id="contenido">
+        <p class="aviso">Versión en construcción: los textos, precios, horarios y datos de contacto son de ejemplo.</p>
+
+        <section id="inicio" class="portada">
+            <div class="carrusel" aria-roledescription="carrusel" aria-label="Fotos del bar">
+                <img class="activa" src="img/bar-1.webp" width="1200" height="800" alt="Barra con sillas de madera y lámparas colgantes" fetchpriority="high">
+                <img src="img/bar-2.webp" width="900" height="599" alt="Barra larga con taburetes y estantes llenos de botellas" loading="lazy">
+                <img src="img/bar-3.webp" width="960" height="640" alt="Salón con barra de madera iluminada y carta sobre un atril" loading="lazy">
+            </div>
+            <div class="portada__texto contenedor">
+                <h1>Vinos, cócteles y buena compañía</h1>
+                <p>Un rincón de madera y luz cálida para quedarse un rato más.</p>
+                <a class="boton" href="#catalogo">Ver la carta</a>
+            </div>
+            <div class="carrusel__controles">
+                <button type="button" data-accion="anterior" aria-label="Foto anterior">‹</button>
+                <button type="button" data-accion="pausa" aria-label="Pausar el carrusel">❚❚</button>
+                <button type="button" data-accion="siguiente" aria-label="Foto siguiente">›</button>
+            </div>
+        </section>
+
+        <section id="nosotros" class="seccion contenedor estrecho">
+            <h2>Nosotros</h2>
+            <p>En Keda-Bar creemos que una buena copa sabe mejor sin prisa. Seleccionamos vinos con carácter, preparamos cócteles clásicos y cuidamos un ambiente pensado para conversar.</p>
+        </section>
+
+        <section id="servicios" class="seccion seccion--oscura">
+            <div class="contenedor">
+                <h2>Servicios</h2>
+                <ul class="rejilla">
+                    <li class="tarjeta">
+                        <h3>Barra y salón</h3>
+                        <p>Atención en barra y en mesa, con recomendaciones según tu gusto.</p>
+                    </li>
+                    <li class="tarjeta">
+                        <h3>Catas de vino</h3>
+                        <p>Sesiones guiadas para grupos pequeños, con reserva previa.</p>
+                    </li>
+                    <li class="tarjeta">
+                        <h3>Eventos privados</h3>
+                        <p>Cumpleaños, reuniones de trabajo y celebraciones a medida.</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="productos" class="seccion seccion--clara">
+            <div class="contenedor">
+                <h2>Productos</h2>
+                <ul class="rejilla rejilla--productos">
+                    <li class="producto">
+                        <img src="img/vino-vega-tolosa.webp" width="170" height="640" alt="Botella de vino tinto Vega Tolosa" loading="lazy">
+                        <h3>Vega Tolosa</h3>
+                        <p>Tinto crianza · Bobal, viñas viejas</p>
+                        <p class="precio">$ 00.00</p>
+                    </li>
+                    <li class="producto">
+                        <img src="img/vino-florentius.webp" width="123" height="518" alt="Botella de vino blanco Florentius" loading="lazy">
+                        <h3>Florentius</h3>
+                        <p>Blanco · D.O.Ca. Rioja</p>
+                        <p class="precio">$ 00.00</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="catalogo" class="seccion contenedor">
+            <h2>Catálogo</h2>
+            <div class="carta">
+                <div>
+                    <h3>Vinos por copa</h3>
+                    <dl>
+                        <div><dt>Tinto de la casa</dt><dd>$ 00.00</dd></div>
+                        <div><dt>Blanco de la casa</dt><dd>$ 00.00</dd></div>
+                        <div><dt>Rosado</dt><dd>$ 00.00</dd></div>
+                    </dl>
+                </div>
+                <div>
+                    <h3>Cócteles</h3>
+                    <dl>
+                        <div><dt>Mojito</dt><dd>$ 00.00</dd></div>
+                        <div><dt>Negroni</dt><dd>$ 00.00</dd></div>
+                        <div><dt>Old Fashioned</dt><dd>$ 00.00</dd></div>
+                    </dl>
+                </div>
+                <div>
+                    <h3>Para picar</h3>
+                    <dl>
+                        <div><dt>Tabla de quesos</dt><dd>$ 00.00</dd></div>
+                        <div><dt>Aceitunas aliñadas</dt><dd>$ 00.00</dd></div>
+                        <div><dt>Pan con embutidos</dt><dd>$ 00.00</dd></div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto" class="seccion seccion--oscura">
+            <div class="contenedor estrecho">
+                <h2>Contacto</h2>
+                <!-- Reemplaza estos datos. Para enlazar WhatsApp: <a href="https://wa.me/NUMERO_CON_CODIGO_DE_PAIS"> -->
+                <dl class="datos">
+                    <div><dt>Dirección</dt><dd>Por confirmar</dd></div>
+                    <div><dt>Horario</dt><dd>Por confirmar</dd></div>
+                    <div><dt>WhatsApp</dt><dd>Por confirmar</dd></div>
+                    <div><dt>Redes sociales</dt><dd>Por confirmar</dd></div>
+                </dl>
+                <p class="nota">Tomar bebidas alcohólicas en exceso es dañino. Prohibida su venta a menores de edad.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <div class="contenedor pie__fila">
+            <p>Diseñado por Jordy Villavicencio</p>
+            <p>© <span id="anio">2026</span> Keda-Bar. Todos los derechos reservados.</p>
         </div>
-        <hr>
-        <div class="caja-productos">
-            <div class="productos"><img class="botella" src="img/botella1.png" alt=""></div>
-            <div class="productos"><img class="botella" src="img/botella2.png" alt=""></div>
-            <div class="productos"><img class="botella" src="img/botella1.png" alt=""></div>
-            <div class="productos"><img class="botella" src="img/botella2.png" alt=""></div>
-            <div class="productos"><img class="botella" src="img/botella1.png" alt=""></div>
-            <div class="productos"><img class="botella" src="img/botella2.png" alt=""></div>
-        </div>
-    </section>
-    <hr>
-    <footer>
-        <p>DISEÑADO POR Jordy Villavicencio</p>
-        <p>© 2018 - Keda-Bar - TODOS LOS DERECHOS RESERVADOS</p>
     </footer>
 </body>
 </html>
