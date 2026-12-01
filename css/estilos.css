@@ -95,6 +95,11 @@ html:not(.js) .carrusel__controles { display: none; }
 .producto img { height: 320px; width: auto; margin: 0 auto 1.25rem; transition: transform .3s; }
 .producto:hover img { transform: scale(1.06); }
 .precio { font-weight: 700; margin-top: .5rem; }
+.producto img { max-width: 100%; object-fit: contain; }
+.vigencia { font-size: .85rem; opacity: .75; }
+.vacio { grid-column: 1 / -1; text-align: center; }
+.datos a { color: inherit; }
+[hidden] { display: none !important; }
 
 /* Carta y contacto */
 .carta { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2.5rem; }

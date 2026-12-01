@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Administración | Keda-Bar</title>
+    <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="admin.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" defer></script>
+    <script src="../js/config.js" defer></script>
+    <script src="admin.js" defer></script>
+</head>
+<body>
+    <header>
+        <strong>Keda-Bar · Administración</strong>
+        <span>
+            <a href="../index.html" target="_blank">Ver el sitio</a>
+            <button id="salir" type="button" hidden>Cerrar sesión</button>
+        </span>
+    </header>
+
+    <main>
+        <p id="mensaje" role="status"></p>
+
+        <form id="acceso" hidden>
+            <h1>Iniciar sesión</h1>
+            <label>Correo <input name="email" type="email" autocomplete="username" required></label>
+            <label>Contraseña <input name="password" type="password" autocomplete="current-password" required></label>
+            <button>Entrar</button>
+        </form>
+
+        <section id="panel" hidden>
+            <nav id="pestanas" aria-label="Contenido"></nav>
+            <form id="editor"></form>
+            <ul id="lista"></ul>
+        </section>
+    </main>
+</body>
+</html>

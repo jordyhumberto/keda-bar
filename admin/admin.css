@@ -1,0 +1,42 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: #f7f1e8; color: #2b2018; line-height: 1.5; }
+[hidden] { display: none !important; }
+
+header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem; padding: .75rem 1rem; background: #1a120b; color: #fff; }
+header span { display: flex; align-items: center; gap: 1rem; }
+header a { color: #fff; }
+main { width: min(100% - 2rem, 720px); margin: 1.5rem auto 4rem; }
+
+#mensaje:not(:empty) { padding: .75rem 1rem; margin-bottom: 1rem; border-radius: 8px; background: #e4f1de; }
+#mensaje.error { background: #f9dcd7; }
+
+form { display: grid; gap: .9rem; background: #fff; border-radius: 12px; padding: 1.25rem; box-shadow: 0 4px 16px #0001; }
+#acceso { max-width: 380px; margin: auto; }
+h1, h2 { font-size: 1.3rem; }
+label { display: grid; gap: .25rem; font-weight: 600; }
+label.casilla { display: flex; align-items: center; gap: .5rem; }
+input, textarea { font: inherit; font-weight: 400; padding: .6rem; border: 1px solid #bbae9d; border-radius: 6px; width: 100%; }
+input[type='checkbox'] { width: 1.2rem; height: 1.2rem; }
+
+button { font: inherit; padding: .55rem 1.1rem; border-radius: 6px; border: 1px solid #53400a; background: #53400a; color: #fff; cursor: pointer; }
+button.secundario { background: transparent; color: #53400a; }
+button:disabled { opacity: .5; cursor: wait; }
+header button { border-color: #fff8; background: transparent; }
+:focus-visible { outline: 3px solid #c9973f; outline-offset: 2px; }
+.acciones { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+#pestanas { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+#pestanas button { background: transparent; color: #53400a; }
+#pestanas button[aria-current] { background: #53400a; color: #fff; }
+
+#lista { list-style: none; margin-top: 1.5rem; display: grid; gap: .5rem; }
+#lista li { display: flex; align-items: center; gap: .75rem; background: #fff; border-radius: 8px; padding: .6rem .9rem; }
+#lista img { width: 48px; height: 48px; object-fit: contain; }
+#lista .texto { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+#lista small { display: block; opacity: .7; }
+.foto-actual { max-height: 120px; width: auto; justify-self: start; }
+
+@media (max-width: 500px) {
+    #lista li { flex-wrap: wrap; justify-content: flex-end; }
+    #lista .texto { flex-basis: calc(100% - 60px); }
+}

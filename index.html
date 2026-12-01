@@ -16,6 +16,8 @@
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/estilos.css">
     <script src="js/main.js" defer></script>
+    <script src="js/config.js" defer></script>
+    <script src="js/datos.js" defer></script>
 </head>
 <body>
     <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -35,6 +37,7 @@
                     <li><a href="#inicio">Inicio</a></li>
                     <li><a href="#nosotros">Nosotros</a></li>
                     <li><a href="#servicios">Servicios</a></li>
+                    <li data-ofertas hidden><a href="#ofertas">Ofertas</a></li>
                     <li><a href="#productos">Productos</a></li>
                     <li><a href="#catalogo">Catálogo</a></li>
                     <li><a href="#contacto">Contacto</a></li>
@@ -87,6 +90,11 @@
                     </li>
                 </ul>
             </div>
+        </section>
+
+        <section id="ofertas" class="seccion contenedor" data-ofertas hidden>
+            <h2>Ofertas</h2>
+            <ul class="rejilla rejilla--productos"></ul>
         </section>
 
         <section id="productos" class="seccion seccion--clara">
