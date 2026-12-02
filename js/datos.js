@@ -41,6 +41,52 @@
         return li;
     };
 
+    const vigencia = oferta => {
+        const [anio, mes, dia] = oferta.termina.split('-');
+        return `Válida hasta el ${dia}/${mes}/${anio}`;
+    };
+
+    // Ventana emergente con la última oferta agregada (la de id más alto entre las vigentes)
+    const mostrarPopup = oferta => {
+        const dialogo = crear('dialog', '', 'oferta-popup');
+        dialogo.setAttribute('aria-labelledby', 'oferta-popup-titulo');
+        const cerrar = crear('button', '×', 'oferta-popup__cerrar');
+        cerrar.type = 'button';
+        cerrar.setAttribute('aria-label', 'Cerrar');
+        cerrar.onclick = () => dialogo.close();
+
+        const contenido = crear('div', '', 'oferta-popup__contenido');
+        const titulo = crear('h2', oferta.titulo);
+        titulo.id = 'oferta-popup-titulo';
+        contenido.append(crear('p', 'Oferta', 'oferta-popup__etiqueta'), titulo);
+        if (oferta.descripcion) contenido.append(crear('p', oferta.descripcion));
+        if (oferta.precio != null) contenido.append(crear('p', precio(oferta.precio), 'precio'));
+        contenido.append(crear('p', vigencia(oferta), 'vigencia'));
+        const ver = crear('a', 'Ver todas las ofertas', 'boton');
+        ver.href = '#ofertas';
+        ver.onclick = () => dialogo.close();
+        contenido.append(ver);
+
+        let imagen;
+        if (oferta.foto_url) {
+            imagen = crear('img');
+            imagen.src = oferta.foto_url;
+            imagen.alt = oferta.titulo;
+        }
+        dialogo.append(cerrar, ...(imagen ? [imagen] : []), contenido);
+        dialogo.addEventListener('click', e => { if (e.target === dialogo) dialogo.close(); }); // clic fuera
+        dialogo.addEventListener('close', () => dialogo.remove());
+        document.body.append(dialogo);
+
+        const abrir = () => { if (dialogo.isConnected && !dialogo.open) dialogo.showModal(); };
+        if (imagen) {
+            // Se espera a la foto para que no aparezca el recuadro vacío; si tarda, se abre igual
+            imagen.addEventListener('load', abrir);
+            imagen.addEventListener('error', abrir);
+            setTimeout(abrir, 2000);
+        } else abrir();
+    };
+
     try {
         const [[ajustes = {}], productos, ofertas, items] = await Promise.all([
             leer('ajustes?select=*'),
@@ -56,11 +102,11 @@
         if (ofertas.length) {
             document.querySelector('#ofertas .rejilla').replaceChildren(...ofertas.map(o => {
                 const li = tarjeta(o, o.titulo);
-                const [anio, mes, dia] = o.termina.split('-');
-                li.append(crear('p', `Válida hasta el ${dia}/${mes}/${anio}`, 'vigencia'));
+                li.append(crear('p', vigencia(o), 'vigencia'));
                 return li;
             }));
             document.querySelectorAll('[data-ofertas]').forEach(el => { el.hidden = false; });
+            mostrarPopup(ofertas.reduce((ultima, o) => (o.id > ultima.id ? o : ultima)));
         }
 
         const categorias = new Map();

@@ -14,6 +14,7 @@ const SECCIONES = {
     },
     ofertas: {
         titulo: 'Ofertas', singular: 'oferta', orden: 'termina',
+        ayuda: 'La última oferta que agregues, si está vigente, aparece como ventana emergente al entrar al sitio.',
         campos: [['titulo', 'Título', 'text', true], ['descripcion', 'Descripción', 'textarea'], ['precio', 'Precio de oferta', 'number'],
             ['foto_url', 'Foto', 'file'], ['inicia', 'Empieza', 'date', true], ['termina', 'Termina (incluido)', 'date', true],
             ['visible', 'Visible en el sitio', 'checkbox']],
@@ -80,6 +81,7 @@ function dibujarEditor(fila = null) {
     const seccion = SECCIONES[actual];
     const titulo = seccion.unica ? seccion.titulo : `${fila ? 'Editar' : 'Agregar'} ${seccion.singular}`;
     editor.replaceChildren(crear('h2', { textContent: titulo }));
+    if (seccion.ayuda) editor.append(crear('p', { textContent: seccion.ayuda, className: 'ayuda' }));
 
     const hoy = new Date().toLocaleDateString('en-CA'); // AAAA-MM-DD en hora local
     for (const [columna, etiqueta, tipo, obligatorio] of seccion.campos) {

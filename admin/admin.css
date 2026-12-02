@@ -40,3 +40,4 @@ header button { border-color: #fff8; background: transparent; }
     #lista li { flex-wrap: wrap; justify-content: flex-end; }
     #lista .texto { flex-basis: calc(100% - 60px); }
 }
+.ayuda { font-size: .9rem; opacity: .8; }
