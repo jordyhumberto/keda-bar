@@ -19,9 +19,6 @@
     const listaProductos = document.querySelector('#productos .rejilla');
     const carta = document.querySelector('.carta');
     const datos = document.querySelector('.datos');
-    // Mientras carga no se muestran los ejemplos
-    listaProductos.replaceChildren();
-    carta.replaceChildren();
 
     let moneda = '$';
     const precio = valor => valor == null ? '' : `${moneda} ${Number(valor).toFixed(2)}`;
@@ -96,6 +93,9 @@
         ]);
         moneda = ajustes.moneda || moneda;
 
+        // Los ejemplos del HTML solo se reemplazan cuando los datos llegaron bien
+        listaProductos.replaceChildren();
+        carta.replaceChildren();
         listaProductos.append(...productos.map(p => tarjeta(p, p.nombre)));
         if (!productos.length) listaProductos.append(crear('li', 'Pronto publicaremos nuestros productos.', 'vacio'));
 
@@ -147,9 +147,7 @@
         if (seguro(ajustes.facebook)) filas.push(fila('Facebook', 'Síguenos en Facebook', ajustes.facebook));
         datos.replaceChildren(...filas);
     } catch (error) {
+        // Si Supabase no responde, se conserva el contenido de ejemplo del HTML
         console.error(error);
-        const mensaje = 'No pudimos cargar esta información. Intenta de nuevo en unos minutos.';
-        listaProductos.replaceChildren(crear('li', mensaje, 'vacio'));
-        carta.replaceChildren(crear('p', mensaje, 'vacio'));
     }
 })();
